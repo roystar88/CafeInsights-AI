@@ -1,4 +1,4 @@
-# ☕ Cafe Insights
+# ☕ Cafe Insights         
 
 **Live demo:** https://dipayan8k.github.io/cafe-insights/ (the app runs entirely in your browser; the first load downloads about 30 MB)
 
