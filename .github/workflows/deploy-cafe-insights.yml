@@ -1,0 +1,55 @@
+name: Deploy Cafe Insights
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-cafe-insights.yml'
+      - 'site/**'
+      - 'scripts/build_site.py'
+      - 'site_config.json'
+      - 'netlify.toml'
+      - 'app.py'
+      - 'ui.py'
+      - 'cafe_insights/**'
+      - 'sample_data/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build Cafe Insights for GitHub Pages
+        run: |
+          python scripts/build_site.py --strict --target github
+          test -s dist/index.html
+          test -s dist/app/index.html
+          test -s dist/app/files/app.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
