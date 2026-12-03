@@ -1,6 +1,6 @@
 # ☕ Cafe Insights         
 
-**Live demo:** https://dipayan8k.github.io/cafe-insights/ (the app runs entirely in your browser; the first load downloads about 30 MB)
+**Live demo:** https://roystar88.github.io/CafeInsights-AI/ (the app runs entirely in your browser; the first load downloads about 30 MB)
 
 Upload a cafe's POS export and get four answers an owner actually acts on:
 
@@ -55,11 +55,7 @@ Then open http://localhost:8888. The first app load downloads about 30 MB of Pyt
 
 **Deploy to GitHub Pages** (current live site)
 
-```bash
-scripts/publish_pages.sh
-```
-
-This builds with `--target github` (links prefixed with `/cafe-insights/`, the security policy placed in each page because GitHub Pages can't send custom headers) and pushes the result to the `gh-pages` branch, which GitHub Pages serves.
+The [Deploy Cafe Insights workflow](.github/workflows/deploy-cafe-insights.yml) runs `python scripts/build_site.py --strict --target github` and publishes `dist/` to GitHub Pages. It runs when site or app files change on `main`. To run it manually, open **Actions → Deploy Cafe Insights → Run workflow**.
 
 **Deploy to Netlify**
 
